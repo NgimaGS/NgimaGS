@@ -1,5 +1,4 @@
-// Game-profile style layout (original design): a profile panel with avatar, level and featured
-// badge, an "about + gear" main column and a sidebar with status, badges, counts and top
+// Game-profile style layout (original design): a profile panel with avatar and name, an "about + gear" main column and a sidebar with status, badges, counts and top
 // languages, plus a recent-activity list of projects. Rebuilt by the scheduled Action.
 import { W, esc, svg, delay, card, textWidth } from './theme.mjs';
 import { wrapText, projectIcon } from './live-cards.mjs';
@@ -12,12 +11,6 @@ const shortDate = (iso) => {
   const d = new Date(iso);
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
 };
-
-/** Level from XP (= contributions in the last year): level n needs n² XP. */
-export function levelFor(xp) {
-  const level = Math.floor(Math.sqrt(xp));
-  return { level, toNext: (level + 1) ** 2 - xp };
-}
 
 const panel = (t, x, y, w, h) =>
   `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="12" fill="${t.panel}" stroke="${t.border}"/>`;
@@ -104,8 +97,6 @@ function chipFlow(t, items, x0, x1, y0) {
 // ---------------------------------------------------------------- profile panel
 export function profileCard(t, s) {
   const dark = t.name === 'dark';
-  const { level, toNext } = levelFor(s.total);
-  const tier = [t.accentText, '#e5534b', '#f0883e', '#d4a72c', '#3fb950', '#a371f7'][Math.min(5, Math.floor(level / 10))];
   const parts = [];
 
   // --- header
@@ -113,18 +104,6 @@ export function profileCard(t, s) {
   parts.push(`<g class="fade" ${delay(0.1)}>
   <text x="168" y="82" class="sans" font-size="30" font-weight="700" fill="${t.text}" letter-spacing="-0.5">${esc(PROFILE.name)}</text>
   <text x="170" y="110" class="sans" font-size="14" fill="${t.muted}" xml:space="preserve">${esc(PROFILE.role)}</text>
-</g>`);
-
-  // level + featured badge (right of header)
-  const lx = 580;
-  parts.push(`<g class="fade" ${delay(0.2)}>
-  <text x="${lx}" y="58" class="sans" font-size="24" fill="${t.text}">Level</text>
-  ${ring(lx + 98, 50, 17, 1, tier, t.border, 2.5)}
-  <text x="${lx + 98}" y="55.5" class="sans" font-size="15" font-weight="600" fill="${t.text}" text-anchor="middle">${level}</text>
-  ${panel(t, lx, 76, 236, 62)}
-  <g transform="translate(${lx + 12} 87)">${BADGE.summit(t)}</g>
-  <text x="${lx + 62}" y="102" class="sans" font-size="13.5" font-weight="600" fill="${t.text}">Summit Seeker</text>
-  <text x="${lx + 62}" y="121" class="sans" font-size="12" fill="${t.muted}">${fmt(s.total)} XP · ${fmt(toNext)} XP to level ${level + 1}</text>
 </g>`);
 
   // --- columns
@@ -225,7 +204,7 @@ export function profileCard(t, s) {
   .stack{animation:stack 2.4s ease-in-out infinite}
   @keyframes stack{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}`;
   const title =
-    `${PROFILE.name}, level ${level} (${fmt(s.total)} XP). ${BIO} ` +
+    `${PROFILE.name}. ${BIO} ` +
     `Badges: ${badges.map((b) => b[1]).join(', ')}. ${s.repos} repositories, ${s.total} contributions, longest streak ${s.longest} days, ${s.stars} stars. ` +
     `Top languages: ${s.langs.slice(0, 5).map((l) => `${l.name} ${(l.pct * 100).toFixed(1)}%`).join(', ')}. ` +
     `Gear: ${STACK.map(([g, items]) => `${g}: ${items.map((i) => i[0]).join(', ')}`).join('. ')}.`;
