@@ -67,9 +67,7 @@ function stars(r, c, n, maxY) {
     const x = r() * W;
     const y = 6 + r() * maxY;
     const rad = 0.5 + r() * 1.1;
-    const dur = (2 + r() * 4).toFixed(1);
-    const d = (r() * 5).toFixed(1);
-    out += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${rad.toFixed(2)}" fill="${c.star}" class="tw" style="animation-duration:${dur}s;animation-delay:-${d}s"/>`;
+    out += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${rad.toFixed(2)}" fill="${c.star}"/>`;
   }
   return out;
 }
@@ -255,12 +253,6 @@ ${[0, -11, -19].map((b, i) => `<path d="M-6 0 q3 -4 6 0 q3 -4 6 0" fill="none" s
   <path d="M690 104 L708 117 L700 116 L693 121 L686 115 L677 109 Z"/>
 </g>`;
 
-  const fireflies = night
-    ? Array.from({ length: 10 }, (_, i) => {
-        const x = 40 + r() * 760;
-        return `<circle cx="${f1(x)}" cy="${f1(nearY(x) - 6 - r() * 18)}" r="1.4" fill="${c.firefly}" class="fly" style="animation-delay:-${(r() * 4).toFixed(1)}s;animation-duration:${(3 + r() * 3).toFixed(1)}s"/>`;
-      }).join('')
-    : '';
 
   // Hiker and fox stroll along the foreground ridge, left to right; the fox walks a little ahead.
   let walk = "M-70 " + f1(fgY(-70) + 2);
@@ -296,7 +288,6 @@ ${goatHop}
 <g opacity="${c.mistOpacity}"><g class="mist" style="animation-delay:-9s"><g transform="translate(430 246) scale(4.6 0.7)">${cloud(c.mist)}</g></g></g>
 <path d="${ridge(nearY, H)}" fill="${c.near}"/>
 ${pines(r, nearY, c.trees)}
-${fireflies}
 <path d="${ridge(fgY, H)}" fill="${c.fg}"/>
 ${pines(r, fgY, c.fg, { gap: [14, 30], h: [14, 30] })}
 ${pet}
@@ -306,7 +297,6 @@ ${fall.svg}
 <g class="fade" ${delay(0)}>
   <rect x="44" y="34" width="196" height="28" rx="14" fill="${c.pill}" fill-opacity="0.75" stroke="${c.pillStroke}"/>
   <circle cx="60" cy="48" r="4" fill="#3fb950"/>
-  <circle cx="60" cy="48" r="4" fill="none" stroke="#3fb950" class="ping"/>
   <text x="72" y="52.5" class="mono" font-size="12" fill="${c.sub}">${esc(profile.handle)}</text>
 </g>
 <text x="42" y="120" class="sans fade" font-size="46" font-weight="700" fill="${c.text}" letter-spacing="-1" ${delay(0.1)}>${esc(profile.name)}</text>

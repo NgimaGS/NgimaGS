@@ -117,7 +117,7 @@ export function profileCard(t, s) {
   <text x="168" y="66" class="sans" font-size="30" font-weight="700" fill="${t.text}" letter-spacing="-0.5">${esc(PROFILE.name)}</text>
   <text x="170" y="92" class="sans" font-size="14" fill="${t.muted}" xml:space="preserve">${esc(PROFILE.role)}</text>
   <text x="170" y="114" class="mono" font-size="12" fill="${t.muted}">${esc(PROFILE.handle)}</text>
-  <circle cx="175" cy="134" r="4.5" fill="${status.color}"/>${s.today > 0 ? `<circle cx="175" cy="134" r="4.5" fill="none" stroke="${status.color}" class="ping"/>` : ''}
+  <circle cx="175" cy="134" r="4.5" fill="${status.color}"/>
   <text x="186" y="138.5" class="sans" font-size="13" font-weight="600" fill="${status.color}">${esc(status.label)}</text>
   <text x="${190 + textWidth(status.label, 13) + 4}" y="138.5" class="sans" font-size="12.5" fill="${t.muted}">· ${esc(status.sub)}</text>
 </g>`);

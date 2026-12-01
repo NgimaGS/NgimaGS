@@ -1,9 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280" role="img" aria-labelledby="title">
 <title id="title">A mountain goat on a snowy peak looks up at the aurora and a shooting star, then does a little hop.</title>
 <style>
-  .tw1{animation:tw 2.4s ease-in-out infinite}
-  .tw2{animation:tw 3.1s ease-in-out infinite 1.2s}
-  @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
   
   .aurora{animation:aur 6s ease-in-out infinite alternate}
   @keyframes aur{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
@@ -19,9 +16,9 @@
 <g clip-path="url(#r)">
 <rect width="280" height="280" fill="#1b263b"/>
 <g fill="#fff3b0">
-  <rect class="tw1" x="26" y="26" width="4" height="4"/><rect class="tw2" x="70" y="48" width="3" height="3"/>
-  <rect class="tw1" x="214" y="22" width="4" height="4"/><rect class="tw2" x="248" y="60" width="3" height="3"/>
-  <g class="tw2" transform="translate(150 30)"><rect x="4" y="0" width="3" height="11"/><rect x="0" y="4" width="11" height="3"/></g>
+  <rect x="26" y="26" width="4" height="4"/><rect x="70" y="48" width="3" height="3"/>
+  <rect x="214" y="22" width="4" height="4"/><rect x="248" y="60" width="3" height="3"/>
+  <g transform="translate(150 30)"><rect x="4" y="0" width="3" height="11"/><rect x="0" y="4" width="11" height="3"/></g>
 </g>
 
 <g class="aurora"><path d="M-20 110 Q70 60 150 96 T300 80" fill="none" stroke="#2ec4b6" stroke-width="14" stroke-linecap="round" opacity="0.35"/>

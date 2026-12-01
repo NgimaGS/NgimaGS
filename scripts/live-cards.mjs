@@ -49,7 +49,7 @@ export function ridgeCard(t, weekly) {
   const [hx, hy] = front[peakIdx];
   const night = t.name === 'dark';
   const sky = night
-    ? Array.from({ length: 18 }, (_, i) => `<circle cx="${40 + ((i * 97) % 760)}" cy="${56 + ((i * 53) % 70)}" r="${i % 3 ? 0.8 : 1.3}" fill="#ffffff" class="tw" style="animation-delay:-${(i * 0.7) % 4}s"/>`).join('')
+    ? Array.from({ length: 18 }, (_, i) => `<circle cx="${40 + ((i * 97) % 760)}" cy="${56 + ((i * 53) % 70)}" r="${i % 3 ? 0.8 : 1.3}" fill="#ffffff"/>`).join('')
     : '';
 
   const body = `${card(t, H)}

@@ -13,9 +13,6 @@ const escText = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const wrap = (title, body, style) => `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" role="img" aria-labelledby="title">
 <title id="title">${title}</title>
 <style>
-  .tw1{animation:tw 2.4s ease-in-out infinite}
-  .tw2{animation:tw 3.1s ease-in-out infinite 1.2s}
-  @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
   ${style}
   @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
@@ -23,9 +20,9 @@ const wrap = (title, body, style) => `<svg xmlns="http://www.w3.org/2000/svg" wi
 <g clip-path="url(#r)">
 <rect width="${S}" height="${S}" fill="${NIGHT}"/>
 <g fill="#fff3b0">
-  <rect class="tw1" x="26" y="26" width="4" height="4"/><rect class="tw2" x="70" y="48" width="3" height="3"/>
-  <rect class="tw1" x="214" y="22" width="4" height="4"/><rect class="tw2" x="248" y="60" width="3" height="3"/>
-  <g class="tw2" transform="translate(150 30)"><rect x="4" y="0" width="3" height="11"/><rect x="0" y="4" width="11" height="3"/></g>
+  <rect x="26" y="26" width="4" height="4"/><rect x="70" y="48" width="3" height="3"/>
+  <rect x="214" y="22" width="4" height="4"/><rect x="248" y="60" width="3" height="3"/>
+  <g transform="translate(150 30)"><rect x="4" y="0" width="3" height="11"/><rect x="0" y="4" width="11" height="3"/></g>
 </g>
 ${body}
 </g>
