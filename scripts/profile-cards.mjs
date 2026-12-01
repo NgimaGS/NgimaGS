@@ -110,16 +110,9 @@ export function profileCard(t, s) {
 
   // --- header
   parts.push(avatar(t, 28, 26, 116));
-  const status = s.today > 0
-    ? { label: 'Currently active', sub: `${fmt(s.today)} contribution${s.today === 1 ? '' : 's'} today`, color: t.ok }
-    : { label: 'Away', sub: s.daysSinceActive == null ? 'No recent activity' : `Last active ${s.daysSinceActive} day${s.daysSinceActive === 1 ? '' : 's'} ago`, color: t.muted };
   parts.push(`<g class="fade" ${delay(0.1)}>
-  <text x="168" y="66" class="sans" font-size="30" font-weight="700" fill="${t.text}" letter-spacing="-0.5">${esc(PROFILE.name)}</text>
-  <text x="170" y="92" class="sans" font-size="14" fill="${t.muted}" xml:space="preserve">${esc(PROFILE.role)}</text>
-  <text x="170" y="114" class="mono" font-size="12" fill="${t.muted}">${esc(PROFILE.handle)}</text>
-  <circle cx="175" cy="134" r="4.5" fill="${status.color}"/>
-  <text x="186" y="138.5" class="sans" font-size="13" font-weight="600" fill="${status.color}">${esc(status.label)}</text>
-  <text x="${190 + textWidth(status.label, 13) + 4}" y="138.5" class="sans" font-size="12.5" fill="${t.muted}">· ${esc(status.sub)}</text>
+  <text x="168" y="82" class="sans" font-size="30" font-weight="700" fill="${t.text}" letter-spacing="-0.5">${esc(PROFILE.name)}</text>
+  <text x="170" y="110" class="sans" font-size="14" fill="${t.muted}" xml:space="preserve">${esc(PROFILE.role)}</text>
 </g>`);
 
   // level + featured badge (right of header)
@@ -232,7 +225,7 @@ export function profileCard(t, s) {
   .stack{animation:stack 2.4s ease-in-out infinite}
   @keyframes stack{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}`;
   const title =
-    `${PROFILE.name}, level ${level} (${fmt(s.total)} XP). ${status.label}: ${status.sub}. ${BIO} ` +
+    `${PROFILE.name}, level ${level} (${fmt(s.total)} XP). ${BIO} ` +
     `Badges: ${badges.map((b) => b[1]).join(', ')}. ${s.repos} repositories, ${s.total} contributions, longest streak ${s.longest} days, ${s.stars} stars. ` +
     `Top languages: ${s.langs.slice(0, 5).map((l) => `${l.name} ${(l.pct * 100).toFixed(1)}%`).join(', ')}. ` +
     `Gear: ${STACK.map(([g, items]) => `${g}: ${items.map((i) => i[0]).join(', ')}`).join('. ')}.`;

@@ -294,11 +294,6 @@ ${pet}
 ${hiker}
 ${fall.svg}
 </g>
-<g class="fade" ${delay(0)}>
-  <rect x="44" y="34" width="196" height="28" rx="14" fill="${c.pill}" fill-opacity="0.75" stroke="${c.pillStroke}"/>
-  <circle cx="60" cy="48" r="4" fill="#3fb950"/>
-  <text x="72" y="52.5" class="mono" font-size="12" fill="${c.sub}">${esc(profile.handle)}</text>
-</g>
 <text x="42" y="120" class="sans fade" font-size="46" font-weight="700" fill="${c.text}" letter-spacing="-1" ${delay(0.1)}>${esc(profile.name)}</text>
 <text x="44" y="154" class="sans fade" font-size="18" fill="${c.sub}" xml:space="preserve" ${delay(0.25)}>${esc(profile.role)}</text>
 <g class="fade" ${delay(0.4)}>
