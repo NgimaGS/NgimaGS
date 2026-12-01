@@ -5,7 +5,7 @@ import { W, esc, svg, delay, textWidth } from './theme.mjs';
 import { wrapText, projectIcon } from './live-cards.mjs';
 import { PROFILE, BIO, GEAR } from './content.mjs';
 import { TECH_ICONS } from './icons.mjs';
-import { AVATAR_JPEG_B64 } from './avatar-data.mjs';
+import { AVATAR_MIME, AVATAR_B64 } from './avatar-data.mjs';
 import { PARALLAX_BG } from './parallax-bg.mjs';
 
 const fmt = (n) => n.toLocaleString('en-US');
@@ -79,9 +79,7 @@ export function profileCard(t, s) {
 <circle cx="71" cy="18" r="3.6" fill="#fbbf24" stroke="#7f1d1d" stroke-width="0.9"/>
 <circle cx="84" cy="18" r="3.6" fill="#4ade80" stroke="#7f1d1d" stroke-width="0.9"/>
 <text x="58" y="37" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#fee2e2">ALPINE POKÉDEX</text>
-<circle cx="${W - 148}" cy="21" r="3" fill="#4ade80" class="ping"/>
-<circle cx="${W - 148}" cy="21" r="3" fill="#4ade80"/>
-<text x="${W - 138}" y="24.8" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#fecaca">LVL ${level}</text>
+<text x="${W - 116}" y="24.8" class="mono" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#fecaca" text-anchor="end">LVL ${level}</text>
 <text x="${W - 28}" y="24.8" class="mono" font-size="11.5" font-weight="700" letter-spacing="1" fill="#ffffff" text-anchor="end">NO. ${esc(PROFILE.dexNo)}</text>`);
 
   // --- 2. LEFT COLUMN: Classic Red-Trimmed Specimen Viewport + Identity + Types + Entry
@@ -104,9 +102,9 @@ export function profileCard(t, s) {
     <path d="M${L0 + 11} ${vpY + vpH - 19} V${vpY + vpH - 11} H${L0 + 19}"/>
     <path d="M${L0 + LW - 19} ${vpY + vpH - 11} H${L0 + LW - 11} V${vpY + vpH - 19}"/>
   </g>
-  <!-- Pixel-Art Headphones Gengar Specimen -->
+  <!-- Animated Pixel-Art Headphones Gengar Specimen (GIF) -->
   <g clip-path="url(#avClip)">
-    <image href="data:image/jpeg;base64,${AVATAR_JPEG_B64}" x="${avX}" y="${avY}" width="${avW}" height="${avH}" preserveAspectRatio="xMidYMid slice"/>
+    <image href="data:${AVATAR_MIME};base64,${AVATAR_B64}" x="${avX}" y="${avY}" width="${avW}" height="${avH}" preserveAspectRatio="xMidYMid slice"/>
   </g>
   <rect x="${avX + 0.5}" y="${avY + 0.5}" width="${avW - 1}" height="${avH - 1}" rx="10" fill="none" stroke="${dark ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.16)'}"/>
   <!-- Two tiny classic Pokédex red indicator dots beneath screen -->
