@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { W, themes, esc, svg, delay, card, titleBar, textWidth } from './theme.mjs';
 import { ICONS } from './icons.mjs';
-import { heroScene, chapter, campFooter } from './scene.mjs';
+import { heroScene, campFooter } from './scene.mjs';
 
 const OUT = new URL('../assets/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
@@ -32,12 +32,6 @@ const STACK = [
   ['Backend & data', [['Node.js', '#5FA04E'], ['Express', '#1f2328', '#e6edf3'], ['PostgreSQL', '#4169E1', '#6b8cf0'], ['Prisma', '#2D3748', '#a0aec0']]],
   ['Cloud & DevOps', [['AWS', '#FF9900'], ['Google Cloud', '#4285F4'], ['Azure', '#0078D4', '#3a96dd'], ['Docker', '#2496ED'], ['Terraform', '#844FBA', '#a77bdb'], ['GitHub Actions', '#2088FF']]],
   ['Data & AI', [['Pandas', '#150458', '#e70488'], ['Data analysis', '#0969da', '#58a6ff'], ['ML model training', '#8250df', '#d2a8ff']]],
-];
-
-const CHAPTERS = [
-  { n: 1, kicker: 'Trailhead', title: 'Who I am', icon: 'signpost' },
-  { n: 2, kicker: 'The gear', title: 'What I build with', icon: 'pack' },
-  { n: 3, kicker: 'Summit log', title: 'Recent activity', icon: 'summit' },
 ];
 
 const LINKS = [
@@ -136,7 +130,6 @@ for (const t of Object.values(themes)) {
     about: about(t),
     stack: stack(t),
     footer: campFooter(t),
-    ...Object.fromEntries(CHAPTERS.map((ch) => [`chapter-${ch.n}`, chapter(t, ch)])),
     ...Object.fromEntries(LINKS.map((l) => [`btn-${l.id}`, button(t, l)])),
   };
   for (const [name, content] of Object.entries(files)) {

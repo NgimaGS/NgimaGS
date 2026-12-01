@@ -141,8 +141,7 @@ export function heroScene(t, profile) {
   const night = t.name === 'dark';
   const r = rng(7);
   const H = 320;
-  const CYCLE = 22;
-  const trail = 'M622 238 L648 206 L604 176 L636 146 L602 118 L611 80';
+  const WALK = 34;
   const nearY = (x) => 280 + 7 * Math.sin(x / 70) + 4 * Math.sin(x / 23 + 1);
   const fgY = (x) => 304 + 4 * Math.sin(x / 50 + 2);
 
@@ -180,21 +179,13 @@ ${[0, -11, -19].map((b, i) => `<path d="M-6 0 q3 -4 6 0 q3 -4 6 0" fill="none" s
       }).join('')
     : '';
 
-  const hiker = `<g opacity="0">
-  <animateMotion dur="${CYCLE}s" repeatCount="indefinite" path="${trail}" keyPoints="0;1;1" keyTimes="0;0.72;1" calcMode="linear"/>
-  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.04;0.94;1" dur="${CYCLE}s" repeatCount="indefinite"/>
-  <g transform="scale(1.4)">${hikerFigure(c, night)}</g>
-</g>`;
-  const pet = `<g opacity="0">
-  <animateMotion dur="${CYCLE}s" repeatCount="indefinite" path="${trail}" keyPoints="0;0;0.95;0.95" keyTimes="0;0.05;0.75;1" calcMode="linear"/>
-  <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.06;0.1;0.94;1" dur="${CYCLE}s" repeatCount="indefinite"/>
-  <g transform="scale(1.05)">${fox()}</g>
-</g>`;
-  const flag = `<g opacity="0">
-  <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.72;0.75;0.94;1" dur="${CYCLE}s" repeatCount="indefinite"/>
-  <line x1="611" y1="73" x2="611" y2="56" stroke="${c.hiker}" stroke-width="1.2"/>
-  <g transform="translate(611 56)"><path d="M0 0 L13 3.5 L0 7 Z" fill="${c.accent}"><animateTransform attributeName="transform" type="skewY" values="0;10;0;-8;0" dur="1.4s" repeatCount="indefinite"/></path></g>
-</g>`;
+  // Hiker and fox stroll along the foreground ridge, left to right; the fox walks a little ahead.
+  let walk = "M-70 " + f1(fgY(-70) + 2);
+  for (let x = -50; x <= 910; x += 20) walk += " L" + x + " " + f1(fgY(x) + 2);
+  const hiker = `<g><animateMotion dur="${WALK}s" repeatCount="indefinite" path="${walk}"/><g transform="scale(2.6)">${hikerFigure(c, night)}</g></g>`;
+  const pet = `<g><animateMotion dur="${WALK}s" begin="-2.4s" repeatCount="indefinite" path="${walk}"/><g transform="scale(2.1)">${fox()}</g></g>`;
+  const flag = `<line x1="611" y1="73" x2="611" y2="56" stroke="${c.hiker}" stroke-width="1.2"/>
+<g transform="translate(611 56)"><path d="M0 0 L13 3.5 L0 7 Z" fill="${c.accent}"><animateTransform attributeName="transform" type="skewY" values="0;10;0;-8;0" dur="1.4s" repeatCount="indefinite"/></path></g>`;
 
   const cycle = profile.builds
     .map((p, i) => `<text x="72" y="190" class="mono cycle p${i + 1}" font-size="15" fill="${c.text}" style="animation-delay:${i * 3}s">${esc(p)}<tspan class="cursor" fill="${c.accent}">_</tspan></text>`)
@@ -207,9 +198,6 @@ ${sky}
 ${cl.svg}
 <path d="${far}" fill="${c.far}"/>
 ${snow}
-<path d="${trail}" fill="none" stroke="${c.trail}" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.6"/>
-${pet}
-${hiker}
 ${flag}
 <g opacity="${c.mistOpacity}"><g class="mist"><g transform="translate(70 224) scale(4.2 0.75)">${cloud(c.mist)}</g></g></g>
 <path d="${mid}" fill="${c.mid}"/>
@@ -219,6 +207,8 @@ ${pines(r, nearY, c.trees)}
 ${fireflies}
 <path d="${ridge(fgY, H)}" fill="${c.fg}"/>
 ${pines(r, fgY, c.fg, { gap: [14, 30], h: [14, 30] })}
+${pet}
+${hiker}
 </g>
 <g class="fade" ${delay(0)}>
   <rect x="44" y="34" width="196" height="28" rx="14" fill="${c.pill}" fill-opacity="0.75" stroke="${c.pillStroke}"/>
@@ -242,45 +232,8 @@ ${pines(r, fgY, c.fg, { gap: [14, 30], h: [14, 30] })}
   .ping{transform-box:fill-box;transform-origin:center;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
   @keyframes ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(3);opacity:0}}
   @media (prefers-reduced-motion: reduce){.p1{opacity:1}.p2,.p3{display:none}}`;
-  const title = `${profile.name}. ${profile.role}. I build ${profile.builds.join(', ')}. Illustration: a hiker climbs a mountain trail and plants a flag at the summit.`;
+  const title = `${profile.name}. ${profile.role}. I build ${profile.builds.join(', ')}. Illustration: a hiker and a fox stroll past snowy mountains.`;
   return svg({ h: H, title, body, style });
-}
-
-// ------------------------------------------------------------------ chapter dividers
-const ICON = {
-  signpost: (c) => `<line x1="0" y1="0" x2="0" y2="-22" stroke="${c.muted}" stroke-width="2" stroke-linecap="round"/>
-<path d="M-1 -21 H12 L16 -18 L12 -15 H-1 Z" fill="${c.accent}"/><path d="M1 -12 H-12 L-16 -9 L-12 -6 H1 Z" fill="${c.muted}"/>`,
-  pack: (c) => `<rect x="-9" y="-20" width="18" height="20" rx="5" fill="${c.accent}"/><rect x="-5" y="-11" width="10" height="7" rx="2" fill="${c.card}" opacity="0.5"/><path d="M-5 -20 V-24 H5 V-20" fill="none" stroke="${c.muted}" stroke-width="2"/>`,
-  summit: (c) => `<path d="M-18 0 L0 -26 L18 0 Z" fill="${c.muted}"/><path d="M0 -26 L6 -17 L2 -18 L-1 -15 L-4 -18 L-6 -17 Z" fill="${c.card}"/>
-<line x1="0" y1="-26" x2="0" y2="-38" stroke="${c.muted}" stroke-width="1.4"/><path d="M0 -38 L10 -35 L0 -32 Z" fill="${c.accent}"><animateTransform attributeName="transform" type="skewY" values="0;10;0;-8;0" dur="1.4s" repeatCount="indefinite"/></path>`,
-};
-
-export function chapter(t, { n, kicker, title, icon }) {
-  const H = 64;
-  const c = { muted: t.muted, accent: t.accentText, card: t.card };
-  const r = rng(n * 31);
-  const k = `CHAPTER ${String(n).padStart(2, '0')}  ·  ${kicker.toUpperCase()}`;
-  const textEnd = 30 + Math.max(textWidth(k, 11) * 1.05 + k.length * 1.4, textWidth(title, 18));
-  const x0 = Math.round(textEnd + 28);
-  const x1 = W - 52;
-  const y = 40;
-  let d = `M${x0} ${y}`;
-  for (let x = x0 + 40; x <= x1; x += 40) d += ` Q${x - 20} ${y + (r() < 0.5 ? -6 : 6)} ${x} ${y}`;
-  const trees = Array.from({ length: 4 }, () => {
-    const x = x0 + 30 + r() * (x1 - x0 - 60);
-    const h = 9 + r() * 7;
-    return `<path d="M${f1(x)} ${f1(y - 4 - h)} L${f1(x + h * 0.38)} ${y - 4} L${f1(x - h * 0.38)} ${y - 4} Z" fill="${t.border}"/>`;
-  }).join('');
-  const body = `<g class="fade">
-  <text x="2" y="26" class="mono" font-size="11" font-weight="600" fill="${t.accentText}" letter-spacing="1.4" xml:space="preserve">${esc(k)}</text>
-  <text x="0" y="52" class="sans" font-size="18" font-weight="700" fill="${t.text}">${esc(title)}</text>
-</g>
-<path d="${d}" fill="none" stroke="${t.border}" stroke-width="1.6" stroke-dasharray="4 5" stroke-linecap="round" class="march"/>
-${trees}
-<g transform="translate(${W - 26} ${y + 8})">${ICON[icon](c)}</g>
-<g opacity="0"><animateMotion dur="14s" begin="-${n * 4}s" repeatCount="indefinite" path="${d}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.94;1" dur="14s" begin="-${n * 4}s" repeatCount="indefinite"/><g transform="scale(1.25)">${fox()}</g></g>`;
-  const style = `.march{animation:march 2.5s linear infinite}@keyframes march{to{stroke-dashoffset:-18}}`;
-  return svg({ h: H, title: `Chapter ${n}: ${kicker}. ${title}`, body, style });
 }
 
 // ------------------------------------------------------------------ camp footer
@@ -335,8 +288,8 @@ ${sleepingFox(fx - 44, gy, c)}
 </g>
 </g>
 <g class="fade">
-  <text x="40" y="58" class="sans" font-size="21" font-weight="700" fill="${c.text}">Thanks for walking the trail.</text>
-  <text x="40" y="86" class="sans" font-size="14" fill="${c.sub}">Time to make camp. My pinned repositories are just below.</text>
+  <text x="40" y="58" class="sans" font-size="21" font-weight="700" fill="${c.text}">Thanks for stopping by.</text>
+  <text x="40" y="86" class="sans" font-size="14" fill="${c.sub}">My pinned repositories are just below.</text>
 </g>
 <path d="M40 102 l6 6 6-6" fill="none" stroke="${c.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bob"/>
 <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="14" fill="none" stroke="${t.border}"/>`;
@@ -350,5 +303,5 @@ ${sleepingFox(fx - 44, gy, c)}
   @keyframes bob{0%,100%{transform:none}50%{transform:translateY(4px)}}
   .zz{opacity:0;animation:zz 3.6s ease-out infinite}
   @keyframes zz{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}100%{opacity:0;transform:translate(6px,-10px)}}`;
-  return svg({ h: H, title: 'Thanks for walking the trail. Time to make camp. My pinned repositories are just below. Illustration: a hiker rests by a campfire next to a tent while their fox sleeps.', body, style });
+  return svg({ h: H, title: 'Thanks for stopping by. My pinned repositories are just below. Illustration: a hiker and a sleeping fox by a campfire.', body, style });
 }
