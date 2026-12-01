@@ -2,6 +2,7 @@
 // the contributions mountain range, plus text and icon helpers shared with profile-cards.mjs.
 import { W, esc, svg, delay, card, titleBar, textWidth } from './theme.mjs';
 import { SCENE, hikerFigure } from './scene.mjs';
+import { PARALLAX_BG } from './parallax-bg.mjs';
 
 const f1 = (n) => n.toFixed(1);
 const fmt = (n) => n.toLocaleString('en-US');
@@ -52,22 +53,34 @@ export function ridgeCard(t, weekly) {
     ? Array.from({ length: 18 }, (_, i) => `<circle cx="${40 + ((i * 97) % 760)}" cy="${56 + ((i * 53) % 70)}" r="${i % 3 ? 0.8 : 1.3}" fill="#ffffff"/>`).join('')
     : '';
 
-  const body = `${card(t, H)}
+  const body = `<defs><clipPath id="card"><rect width="${W}" height="${H}" rx="14"/></clipPath></defs>
 <g clip-path="url(#card)">
-  <rect x="0" y="41" width="${W}" height="${H - 41}" fill="${c.sky}"/>
+  <g class="px-bg">
+    <image href="data:image/jpeg;base64,${PARALLAX_BG.ridge}" x="-24" y="-16" width="${W + 48}" height="${H + 32}" preserveAspectRatio="xMidYMid slice"/>
+  </g>
+  <rect x="0" y="0" width="${W}" height="${H}" fill="${night ? '#0b0e17' : '#fcf8fc'}" opacity="${night ? '0.62' : '0.72'}"/>
   ${sky}
-  <g class="rise"><path d="${area(back)}" fill="${night ? '#1f2f4b' : c.far}" opacity="${night ? 1 : 0.7}"/><path d="${area(front)}" fill="${night ? '#34507a' : c.mid}"/>${caps}</g>
-  <rect x="0" y="${base}" width="${W}" height="${H - base}" fill="${c.near}"/>
+  <g class="rise"><path d="${area(back)}" fill="${night ? '#261e3d' : '#b7a9d4'}" opacity="${night ? '0.82' : '0.65'}"/><path d="${area(front)}" fill="${night ? '#3a2d5e' : '#8a76b8'}" opacity="${night ? '0.92' : '0.82'}"/>${caps}</g>
+  <rect x="0" y="${base}" width="${W}" height="${H - base}" fill="${night ? 'rgba(13, 16, 28, 0.88)' : 'rgba(54, 42, 82, 0.85)'}"/>
+  <rect x="0" y="0" width="${W}" height="40" fill="${night ? 'rgba(13, 16, 26, 0.72)' : 'rgba(255, 252, 255, 0.78)'}"/>
+  <line x1="0" y1="40.5" x2="${W}" y2="40.5" stroke="${night ? 'rgba(255,255,255,0.10)' : 'rgba(15,23,42,0.10)'}"/>
 </g>
-${titleBar(t, 'trail.log', `highest week · ${fmt(peak)} contributions`)}
+<circle cx="22" cy="20" r="4.5" fill="${t.border}"/>
+<circle cx="38" cy="20" r="4.5" fill="${t.border}"/>
+<circle cx="54" cy="20" r="4.5" fill="${t.border}"/>
+<text x="74" y="24.5" class="mono" font-size="12" fill="${night ? '#98a3b8' : '#5b677a'}">trail.log</text>
+<text x="${W - 22}" y="24.5" class="mono" font-size="11.5" fill="${night ? '#98a3b8' : '#5b677a'}" text-anchor="end">highest week · ${fmt(peak)} contributions</text>
 <g class="fade" ${delay(1.1)}>
   <line x1="${f1(hx + 2)}" y1="${f1(hy - 1)}" x2="${f1(hx + 2)}" y2="${f1(hy - 22)}" stroke="${c.hiker}" stroke-width="1.4"/>
   <g transform="translate(${f1(hx + 2)} ${f1(hy - 22)})"><path d="M0 0 L14 4 L0 8 Z" fill="${c.accent}"><animateTransform attributeName="transform" type="skewY" values="0;10;0;-8;0" dur="1.4s" repeatCount="indefinite"/></path></g>
   <g transform="translate(${f1(hx - 8)} ${f1(hy + 1)}) scale(1.6)">${hikerFigure(c, night)}</g>
 </g>
-<text x="${x0}" y="${H - 14}" class="mono" font-size="11" fill="${night ? '#9fb0c8' : '#e6edf3'}">12 months ago</text>
-<text x="${x1}" y="${H - 14}" class="mono" font-size="11" fill="${night ? '#9fb0c8' : '#e6edf3'}" text-anchor="end">this week</text>`;
+<text x="${x0}" y="${H - 14}" class="mono" font-size="11" fill="${night ? '#b7c4dc' : '#f1eef9'}">12 months ago</text>
+<text x="${x1}" y="${H - 14}" class="mono" font-size="11" fill="${night ? '#b7c4dc' : '#f1eef9'}" text-anchor="end">this week</text>
+<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="14" fill="none" stroke="${night ? 'rgba(244,168,200,0.20)' : 'rgba(15,23,42,0.12)'}"/>`;
   const style = `
+  .px-bg{transform-box:view-box;transform-origin:center;animation:pxDrift 18s ease-in-out infinite}
+  @keyframes pxDrift{0%,100%{transform:translateY(-8px) scale(1.04)}50%{transform:translateY(8px) scale(1.07)}}
   .rise{transform-box:fill-box;transform-origin:bottom;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
   @keyframes rise{from{transform:scaleY(0)}}
   .tw{animation:tw 3s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.9}50%{opacity:.2}}`;

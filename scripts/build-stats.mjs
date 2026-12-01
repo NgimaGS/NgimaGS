@@ -98,7 +98,7 @@ for (const t of Object.values(themes)) {
   out('hero', heroScene(t, PROFILE, season));
   out('profile', profileCard(t, stats));
   out('activity-header', activityHeader(t, stats.twoWeeks));
-  projects.forEach((p, i) => out(`activity-${i + 1}`, activityRow(t, p)));
+  projects.forEach((p, i) => out(`activity-${i + 1}`, activityRow(t, p, i)));
   out('ridge', ridgeCard(t, stats.weekly));
 }
 console.log(`live cards written: season=${season}, ${stats.total} contributions, today=${stats.today}, ${projects.length} projects`);
