@@ -62,5 +62,5 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/footer-dark.svg" />
-  <img width="100%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/footer-light.svg" alt="Thanks for stopping by. My pinned repositories are just below. Illustration: a hiker rests by a campfire while their fox sleeps." />
+  <img width="100%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/footer-light.svg" alt="Thanks for walking the trail. Time to make camp. My pinned repositories are just below. Illustration: a hiker rests by a campfire while their fox sleeps." />
 </picture>
