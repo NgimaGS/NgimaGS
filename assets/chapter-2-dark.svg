@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="64" viewBox="0 0 840 64" role="img" aria-labelledby="title">
+<title id="title">Chapter 2: The gear. What I build with</title>
+<style>
+  .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif}
+  .mono{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace}
+  .fade{animation:fadeUp .7s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+.march{animation:march 2.5s linear infinite}@keyframes march{to{stroke-dashoffset:-18}}</style>
+<g class="fade">
+  <text x="2" y="26" class="mono" font-size="11" font-weight="600" fill="#58a6ff" letter-spacing="1.4" xml:space="preserve">CHAPTER 02  ·  THE GEAR</text>
+  <text x="0" y="52" class="sans" font-size="18" font-weight="700" fill="#e6edf3">What I build with</text>
+</g>
+<path d="M235 40 Q255 46 275 40 Q295 34 315 40 Q335 34 355 40 Q375 34 395 40 Q415 34 435 40 Q455 34 475 40 Q495 46 515 40 Q535 46 555 40 Q575 46 595 40 Q615 34 635 40 Q655 46 675 40 Q695 34 715 40 Q735 34 755 40" fill="none" stroke="#30363d" stroke-width="1.6" stroke-dasharray="4 5" stroke-linecap="round" class="march"/>
+<path d="M353.3 24.0 L357.8 36 L348.7 36 Z" fill="#30363d"/><path d="M532.8 22.7 L537.9 36 L527.8 36 Z" fill="#30363d"/><path d="M674.7 24.8 L678.9 36 L670.4 36 Z" fill="#30363d"/><path d="M361.4 25.5 L365.4 36 L357.4 36 Z" fill="#30363d"/>
+<g transform="translate(814 48)"><rect x="-9" y="-20" width="18" height="20" rx="5" fill="#58a6ff"/><rect x="-5" y="-11" width="10" height="7" rx="2" fill="#0d1117" opacity="0.5"/><path d="M-5 -20 V-24 H5 V-20" fill="none" stroke="#8b949e" stroke-width="2"/></g>
+<g opacity="0"><animateMotion dur="14s" begin="-8s" repeatCount="indefinite" path="M235 40 Q255 46 275 40 Q295 34 315 40 Q335 34 355 40 Q375 34 395 40 Q415 34 435 40 Q455 34 475 40 Q495 46 515 40 Q535 46 555 40 Q575 46 595 40 Q615 34 635 40 Q655 46 675 40 Q695 34 715 40 Q735 34 755 40"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.94;1" dur="14s" begin="-8s" repeatCount="indefinite"/><g transform="scale(1.25)"><g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 -1.2;0 0" dur="0.36s" repeatCount="indefinite"/>
+  <path d="M-5 -5 C-11 -6 -13 -12 -9 -15 C-9.5 -11 -7 -8.5 -3.5 -7.5 Z" fill="#f08c3c"/>
+  <circle cx="-9.4" cy="-13.8" r="1.9" fill="#fff4e6"/>
+  <line x1="-3.5" y1="-2.5" x2="-3.5" y2="0" stroke="#2b1d14" stroke-width="1.3" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="0 0;0 -1;0 0" dur="0.36s" repeatCount="indefinite"/></line><line x1="-0.5" y1="-2.5" x2="-0.5" y2="0" stroke="#2b1d14" stroke-width="1.3" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="0 0;0 1;0 0" dur="0.36s" repeatCount="indefinite"/></line><line x1="2.5" y1="-2.5" x2="2.5" y2="0" stroke="#2b1d14" stroke-width="1.3" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="0 0;0 -1;0 0" dur="0.36s" repeatCount="indefinite"/></line>
+  <ellipse cx="-0.5" cy="-4.8" rx="5.6" ry="3.4" fill="#f08c3c"/>
+  <ellipse cx="2.4" cy="-4.2" rx="2.4" ry="2" fill="#fff4e6"/>
+  <path d="M3.4 -10.4 L3.8 -15 L6.2 -11.2 Z M6.6 -11.2 L9 -14.8 L9 -10.2 Z" fill="#f08c3c"/>
+  <circle cx="5.6" cy="-8.4" r="3.4" fill="#f08c3c"/>
+  <path d="M7.6 -8.8 L11.4 -7.4 L7.6 -5.8 Z" fill="#fff4e6"/>
+  <circle cx="11.3" cy="-7.4" r="0.8" fill="#2b1d14"/>
+  <circle cx="6.6" cy="-9.2" r="0.75" fill="#2b1d14"/>
+</g></g></g>
+</svg>

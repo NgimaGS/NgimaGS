@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { W, themes, esc, svg, delay, card, titleBar, textWidth } from './theme.mjs';
 import { ICONS } from './icons.mjs';
+import { heroScene, chapter, campFooter } from './scene.mjs';
 
 const OUT = new URL('../assets/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
@@ -33,69 +34,16 @@ const STACK = [
   ['Data & AI', [['Pandas', '#150458', '#e70488'], ['Data analysis', '#0969da', '#58a6ff'], ['ML model training', '#8250df', '#d2a8ff']]],
 ];
 
+const CHAPTERS = [
+  { n: 1, kicker: 'Trailhead', title: 'Who I am', icon: 'signpost' },
+  { n: 2, kicker: 'The gear', title: 'What I build with', icon: 'pack' },
+  { n: 3, kicker: 'Summit log', title: 'Recent activity', icon: 'summit' },
+];
+
 const LINKS = [
   { id: 'linkedin', label: 'LinkedIn', icon: 'linkedin' },
   { id: 'email', label: 'Email', icon: 'mail' },
 ];
-
-// ---------------------------------------------------------------- hero
-function hero(t) {
-  const h = 260;
-  const cx = 700;
-  const cy = 130;
-  const lines = PROFILE.builds
-    .map(
-      (p, i) =>
-        `<text x="74" y="212" class="mono cycle p${i + 1}" font-size="15" fill="${t.text}" style="animation-delay:${i * 3}s">${esc(p)}<tspan class="cursor" fill="${t.accentText}">_</tspan></text>`,
-    )
-    .join('\n');
-
-  const body = `${card(t, h)}
-<defs>
-  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-    <circle cx="2" cy="2" r="1.1" fill="${t.border}"/>
-    <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="22 22" dur="8s" repeatCount="indefinite"/>
-  </pattern>
-</defs>
-<rect width="${W}" height="${h}" fill="url(#dots)" clip-path="url(#card)" opacity="0.55"/>
-
-<g class="fade" ${delay(0)}>
-  <rect x="48" y="38" width="196" height="28" rx="14" fill="${t.panel}" stroke="${t.border}"/>
-  <circle cx="64" cy="52" r="4" fill="${t.ok}"/>
-  <circle cx="64" cy="52" r="4" fill="none" stroke="${t.ok}" class="ping"/>
-  <text x="76" y="56.5" class="mono" font-size="12" fill="${t.muted}">${esc(PROFILE.handle)}</text>
-</g>
-<text x="46" y="124" class="sans fade" font-size="46" font-weight="700" fill="${t.text}" letter-spacing="-1" ${delay(0.1)}>${esc(PROFILE.name)}</text>
-<text x="48" y="160" class="sans fade" font-size="18" fill="${t.muted}" ${delay(0.25)} xml:space="preserve">${esc(PROFILE.role)}</text>
-<g class="fade" ${delay(0.4)}>
-  <text x="48" y="212" class="mono" font-size="15" font-weight="700" fill="${t.accentText}">&gt;</text>
-  ${lines}
-</g>
-
-<g class="fade" ${delay(0.2)}>
-  <circle cx="${cx}" cy="${cy}" r="100" fill="none" stroke="${t.border}" stroke-dasharray="3 6"/>
-  <circle cx="${cx}" cy="${cy}" r="70" fill="none" stroke="${t.border}"/>
-  <g class="spin slow"><circle cx="${cx + 100}" cy="${cy}" r="5" fill="${t.accent}"/><circle cx="${cx - 100}" cy="${cy}" r="3.5" fill="${t.muted}"/></g>
-  <g class="spin fast"><circle cx="${cx}" cy="${cy - 70}" r="4.5" fill="${t.ok}"/><circle cx="${cx}" cy="${cy + 70}" r="3" fill="${t.accentText}"/></g>
-  <circle cx="${cx}" cy="${cy}" r="42" fill="${t.panel}" stroke="${t.border}"/>
-  <text x="${cx}" y="${cy + 10}" class="sans" font-size="28" font-weight="700" fill="${t.accentText}" text-anchor="middle" letter-spacing="1">NS</text>
-</g>`;
-
-  const style = `
-  .cycle{opacity:0;animation:cycle 9s infinite both}
-  @keyframes cycle{0%{opacity:0;transform:translateY(6px)}5%{opacity:1;transform:none}30%{opacity:1;transform:none}35%{opacity:0;transform:translateY(-6px)}100%{opacity:0}}
-  .cursor{animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{fill:transparent}}
-  .ping{transform-box:fill-box;transform-origin:center;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
-  @keyframes ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(3);opacity:0}}
-  .spin{transform-box:view-box;transform-origin:${cx}px ${cy}px;animation:spin linear infinite}
-  .slow{animation-duration:28s}
-  .fast{animation-duration:16s;animation-direction:reverse}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  @media (prefers-reduced-motion: reduce){.p1{opacity:1}.p2,.p3{display:none}}
-  `;
-  return svg({ h, title: `${PROFILE.name}. ${PROFILE.role}. I build ${PROFILE.builds.join(', ')}.`, body, style });
-}
 
 // ---------------------------------------------------------------- about
 function about(t) {
@@ -181,23 +129,14 @@ function button(t, { label, icon }) {
   return svg({ w, h, title: label, body, style });
 }
 
-// ---------------------------------------------------------------- footer
-function footer(t) {
-  const h = 64;
-  const body = `<line x1="0" y1="0.5" x2="${W}" y2="0.5" stroke="${t.border}"/>
-<text x="${W / 2}" y="34" class="sans" font-size="14" fill="${t.muted}" text-anchor="middle">Thanks for stopping by. My pinned repositories are just below.</text>
-<path d="M${W / 2 - 6} 46l6 6 6-6" fill="none" stroke="${t.accentText}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="bob"/>`;
-  const style = `.bob{animation:bob 1.8s ease-in-out infinite}@keyframes bob{0%,100%{transform:none}50%{transform:translateY(4px)}}`;
-  return svg({ h, title: 'Thanks for stopping by. My pinned repositories are just below.', body, style });
-}
-
 // ---------------------------------------------------------------- write
 for (const t of Object.values(themes)) {
   const files = {
-    hero: hero(t),
+    hero: heroScene(t, PROFILE),
     about: about(t),
     stack: stack(t),
-    footer: footer(t),
+    footer: campFooter(t),
+    ...Object.fromEntries(CHAPTERS.map((ch) => [`chapter-${ch.n}`, chapter(t, ch)])),
     ...Object.fromEntries(LINKS.map((l) => [`btn-${l.id}`, button(t, l)])),
   };
   for (const [name, content] of Object.entries(files)) {
