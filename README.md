@@ -1,13 +1,13 @@
 <!--
-  Every image here is a hand-built, animated SVG.
-  Fixed pieces (buttons, mascots, footer): assets/ via `node scripts/build-static.mjs`.
-  Live pieces (seasonal header, profile panel, recent activity, mountain range): rebuilt every 2 hours
+  Custom animated SVGs for Ngima Sherpa's GitHub profile.
+  Fixed illustrated pieces (hero banners, mascots, footer, buttons): assets/ on `main`.
+  Live pieces (profile panel, recent activity, mountain range): rebuilt every 2 hours
   by .github/workflows/build-cards.yml into the `output` branch. Edit text in scripts/content.mjs.
 -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NgimaGS/NgimaGS/output/hero-dark.svg" />
-  <img width="100%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/output/hero-light.svg" alt="Ngima Sherpa. Software Engineer, Cloud, Data and AI. Illustration: a hiker and a fox stroll past snowy mountains while a snow owl glides overhead and a mountain goat hops along a ridge; the scenery changes with the seasons." />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/hero-dark-gengar.svg" />
+  <img width="100%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/hero-light-gengar.svg" alt="Ngima Sherpa. Software Engineer, Cloud, Data and AI. Animated illustration: a Pokémon Trainer trekking across snowy Himalayan mountains with Gengar sneaking behind, Vulpix, Piplup, and Spheal on the snowy trail, Articuno flapping overhead, and Absol perched on a rocky ridge." />
 </picture>
 
 <picture>
@@ -63,12 +63,9 @@
 </picture>
 
 <p align="center">
-  <img width="32%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/mascot-lofi-fox.svg" alt="A fox wearing headphones bobs its head to music. Now playing: lo-fi beats to code to." />
-  <img width="32%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/mascot-coding-owl.svg" alt="A snow owl types code on a computer next to a steaming mug." />
-  <img width="32%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/mascot-stargazing-goat.svg" alt="A mountain goat on a snowy ledge watches the aurora and a shooting star." />
+  <img width="32%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/mascot-lofi-vulpix.svg" alt="Vulpix wearing glowing headphones grooves to music. Now playing: lo-fi beats to code to." />
+  <img width="32%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/mascot-coding-gengar.svg" alt="Gengar grinning mischievously while late-night debugging at a dark-mode computer monitor beside a steaming mug." />
+  <img width="32%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/mascot-stargazing-absol.svg" alt="Absol perched on a snowy mountain peak gazes up at the aurora borealis and a shooting star." />
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/footer-dark.svg" />
-  <img width="100%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/footer-light.svg" alt="Thanks for stopping by. My pinned repositories are just below. Illustration: a hiker and a sleeping fox by a campfire." />
-</picture>
+<img width="100%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/footer-dark-pokemon.svg" alt="Thanks for stopping by. My pinned repositories are just below. Illustration: a Pokémon Trainer relaxing by a warm snowy campfire with sleeping Vulpix, Piplup, Spheal, and Gengar peeking behind the tent." />
