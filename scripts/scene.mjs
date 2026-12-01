@@ -123,6 +123,46 @@ export function fox() {
 </g>`;
 }
 
+// Original snow owl, seen from the front while gliding. Centered at (0,0), ~44px wingspan.
+function owl(night) {
+  const white = '#f7f9fc';
+  const line = night ? 'none' : '#9fb3cc';
+  const speck = '#8d9bb0';
+  const up = (s) => `M${4 * s} -2 C${10 * s} -14 ${18 * s} -14 ${22 * s} -10 C${15 * s} -6 ${9 * s} -2 ${4 * s} 3 Z`;
+  const down = (s) => `M${4 * s} -2 C${12 * s} -2 ${18 * s} 4 ${21 * s} 10 C${14 * s} 6 ${9 * s} 4 ${4 * s} 3 Z`;
+  const wing = (s) => `<path d="${up(s)}" fill="${white}" stroke="${line}" stroke-width="0.6"><animate attributeName="d" values="${up(s)};${down(s)};${up(s)}" dur="0.9s" repeatCount="indefinite"/></path>`;
+  return `${wing(-1)}${wing(1)}
+<ellipse cx="0" cy="0" rx="6" ry="7.5" fill="${white}" stroke="${line}" stroke-width="0.6"/>
+<circle cx="0" cy="-7" r="5.2" fill="${white}" stroke="${line}" stroke-width="0.6"/>
+<g fill="${speck}"><circle cx="-2.5" cy="1" r="0.6"/><circle cx="1.8" cy="2.6" r="0.6"/><circle cx="-0.6" cy="4.4" r="0.6"/><circle cx="2.6" cy="-0.6" r="0.5"/></g>
+<g fill="#f2b632"><circle cx="-2.1" cy="-7.6" r="1.7"/><circle cx="2.1" cy="-7.6" r="1.7"/></g>
+<g fill="#1b1f24"><circle cx="-2.1" cy="-7.6" r="0.85"><animate attributeName="r" values="0.85;0.85;0.1;0.85" keyTimes="0;0.9;0.95;1" dur="4s" repeatCount="indefinite"/></circle><circle cx="2.1" cy="-7.6" r="0.85"><animate attributeName="r" values="0.85;0.85;0.1;0.85" keyTimes="0;0.9;0.95;1" dur="4s" repeatCount="indefinite"/></circle></g>
+<path d="M-0.9 -5.6 L0.9 -5.6 L0 -3.8 Z" fill="#59636e"/>
+<path d="M-2.5 7 l-1 2 M-1 7.2 l0 2 M1 7.2 l0 2 M2.5 7 l1 2" stroke="#59636e" stroke-width="0.7" stroke-linecap="round"/>`;
+}
+
+// Original mountain goat, facing right. Feet at (0,0), ~16px tall.
+function goat(night) {
+  const coat = night ? '#dfe6ef' : '#f7f9fc';
+  const shade = night ? '#b8c4d4' : '#d5dde7';
+  const dark = '#2b2f36';
+  const leg = (x) => `<line x1="${x}" y1="-4" x2="${x}" y2="-0.8" stroke="${coat}" stroke-width="1.5" stroke-linecap="round"/><rect x="${x - 0.8}" y="-1" width="1.6" height="1" fill="${dark}"/>`;
+  return `${leg(-4.5)}${leg(-2.5)}${leg(2)}${leg(4)}
+<rect x="-6.5" y="-9.5" width="12.5" height="6.5" rx="3.2" fill="${coat}"/>
+<path d="M-6.5 -6 Q-7.8 -7.6 -6.6 -8.8" fill="none" stroke="${coat}" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M-4 -3.2 L-3 -1.8 L-2 -3.2 Z M1 -3.2 L2 -1.8 L3 -3.2 Z" fill="${shade}"/>
+<g>
+  <animateTransform attributeName="transform" type="rotate" values="0 4 -8;0 4 -8;22 4 -8;0 4 -8;0 4 -8" keyTimes="0;0.55;0.62;0.7;1" dur="4s" repeatCount="indefinite"/>
+  <path d="M3.5 -8 L5.6 -12 L7.6 -10.4 L5.6 -7 Z" fill="${coat}"/>
+  <ellipse cx="7.4" cy="-12" rx="2.8" ry="2" fill="${coat}"/>
+  <path d="M8.2 -10.4 L9.2 -7.8 L7.4 -9.8 Z" fill="${coat}"/>
+  <path d="M6 -13.4 Q5.6 -16.4 3.8 -17" fill="none" stroke="${dark}" stroke-width="1" stroke-linecap="round"/>
+  <path d="M5 -13 L3.6 -14.6 L5.6 -13.8 Z" fill="${shade}"/>
+  <circle cx="7.8" cy="-12.6" r="0.55" fill="${dark}"/>
+  <circle cx="10" cy="-11.6" r="0.45" fill="${dark}"/>
+</g>`;
+}
+
 function sleepingFox(x, y, c) {
   return `<g transform="translate(${x} ${y})">
   <ellipse cx="0" cy="-4" rx="8" ry="4.4" fill="${FOX.fur}"><animateTransform attributeName="transform" type="scale" additive="sum" values="1 1;1.03 1.08;1 1" dur="3s" repeatCount="indefinite"/></ellipse>
@@ -184,6 +224,13 @@ ${[0, -11, -19].map((b, i) => `<path d="M-6 0 q3 -4 6 0 q3 -4 6 0" fill="none" s
   for (let x = -50; x <= 910; x += 20) walk += " L" + x + " " + f1(fgY(x) + 2);
   const hiker = `<g><animateMotion dur="${WALK}s" repeatCount="indefinite" path="${walk}"/><g transform="scale(2.6)">${hikerFigure(c, night)}</g></g>`;
   const pet = `<g><animateMotion dur="${WALK}s" begin="-2.4s" repeatCount="indefinite" path="${walk}"/><g transform="scale(2.1)">${fox()}</g></g>`;
+  // Owl glides right-to-left across the upper sky (past the moon/sun), then loops.
+  const owlFlight = `<g><animateMotion dur="26s" repeatCount="indefinite" path="M900 120 C 800 70 700 40 560 56 C 420 72 300 20 -80 30"/>
+  <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;0 -3;0 0" dur="0.9s" repeatCount="indefinite"/>
+  <g transform="scale(1.1)">${owl(night)}</g></g>`;
+  // Goat hops between two ledges on the mid ridge, turning to face each jump.
+  const goatHop = `<g><animateMotion dur="8s" repeatCount="indefinite" path="M650 218.3 Q675 194 700 227.7" keyPoints="0;0;1;1;0;0" keyTimes="0;0.35;0.45;0.8;0.9;1" calcMode="linear"/>
+  <g transform="scale(1.35)"><g><animateTransform attributeName="transform" type="scale" values="1 1;-1 1" keyTimes="0;0.6" calcMode="discrete" dur="8s" repeatCount="indefinite"/>${goat(night)}</g></g></g>`;
   const flag = `<line x1="611" y1="73" x2="611" y2="56" stroke="${c.hiker}" stroke-width="1.2"/>
 <g transform="translate(611 56)"><path d="M0 0 L13 3.5 L0 7 Z" fill="${c.accent}"><animateTransform attributeName="transform" type="skewY" values="0;10;0;-8;0" dur="1.4s" repeatCount="indefinite"/></path></g>`;
 
@@ -196,11 +243,13 @@ ${[0, -11, -19].map((b, i) => `<path d="M-6 0 q3 -4 6 0 q3 -4 6 0" fill="none" s
 <rect width="${W}" height="${H}" fill="${c.sky}"/>
 ${sky}
 ${cl.svg}
+${owlFlight}
 <path d="${far}" fill="${c.far}"/>
 ${snow}
 ${flag}
 <g opacity="${c.mistOpacity}"><g class="mist"><g transform="translate(70 224) scale(4.2 0.75)">${cloud(c.mist)}</g></g></g>
 <path d="${mid}" fill="${c.mid}"/>
+${goatHop}
 <g opacity="${c.mistOpacity}"><g class="mist" style="animation-delay:-9s"><g transform="translate(430 246) scale(4.6 0.7)">${cloud(c.mist)}</g></g></g>
 <path d="${ridge(nearY, H)}" fill="${c.near}"/>
 ${pines(r, nearY, c.trees)}
@@ -232,7 +281,7 @@ ${hiker}
   .ping{transform-box:fill-box;transform-origin:center;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
   @keyframes ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(3);opacity:0}}
   @media (prefers-reduced-motion: reduce){.p1{opacity:1}.p2,.p3{display:none}}`;
-  const title = `${profile.name}. ${profile.role}. I build ${profile.builds.join(', ')}. Illustration: a hiker and a fox stroll past snowy mountains.`;
+  const title = `${profile.name}. ${profile.role}. I build ${profile.builds.join(', ')}. Illustration: a hiker and a fox stroll past snowy mountains while a snow owl glides overhead and a mountain goat hops along a ridge.`;
   return svg({ h: H, title, body, style });
 }
 

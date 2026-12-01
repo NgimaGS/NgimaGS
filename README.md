@@ -6,7 +6,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/hero-dark.svg" />
-  <img width="100%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/hero-light.svg" alt="Ngima Sherpa. Software Engineer, Cloud, Data and AI. I build scalable cloud infrastructure, full-stack and mobile apps, and machine learning models. Illustration: a hiker and a fox stroll past snowy mountains." />
+  <img width="100%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/main/assets/hero-light.svg" alt="Ngima Sherpa. Software Engineer, Cloud, Data and AI. I build scalable cloud infrastructure, full-stack and mobile apps, and machine learning models. Illustration: a hiker and a fox stroll past snowy mountains while a snow owl glides overhead and a mountain goat hops along a ridge." />
 </picture>
 
 <p align="center">
