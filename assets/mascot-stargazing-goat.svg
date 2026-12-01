@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280" role="img" aria-labelledby="title">
+<title id="title">A mountain goat on a snowy peak looks up at the aurora and a shooting star, then does a little hop.</title>
+<style>
+  .tw1{animation:tw 2.4s ease-in-out infinite}
+  .tw2{animation:tw 3.1s ease-in-out infinite 1.2s}
+  @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+  
+  .aurora{animation:aur 6s ease-in-out infinite alternate}
+  @keyframes aur{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+  .shoot{opacity:0;animation:shoot 5s ease-out infinite 1s}
+  @keyframes shoot{0%{opacity:0;transform:translate(0,0)}4%{opacity:1}14%{opacity:0;transform:translate(-120px,40px)}100%{opacity:0}}
+  .look{transform-box:view-box;transform-origin:154px 124px;animation:look 5s ease-in-out infinite}
+  @keyframes look{0%,40%,100%{transform:rotate(0)}50%,85%{transform:rotate(-18deg)}}
+  .hop{animation:hop 5s ease-in-out infinite}
+  @keyframes hop{0%,88%,100%{transform:translateY(0)}93%{transform:translateY(-12px)}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="r"><rect width="280" height="280" rx="22"/></clipPath></defs>
+<g clip-path="url(#r)">
+<rect width="280" height="280" fill="#1b263b"/>
+<g fill="#fff3b0">
+  <rect class="tw1" x="26" y="26" width="4" height="4"/><rect class="tw2" x="70" y="48" width="3" height="3"/>
+  <rect class="tw1" x="214" y="22" width="4" height="4"/><rect class="tw2" x="248" y="60" width="3" height="3"/>
+  <g class="tw2" transform="translate(150 30)"><rect x="4" y="0" width="3" height="11"/><rect x="0" y="4" width="11" height="3"/></g>
+</g>
+
+<g class="aurora"><path d="M-20 110 Q70 60 150 96 T300 80" fill="none" stroke="#2ec4b6" stroke-width="14" stroke-linecap="round" opacity="0.35"/>
+<path d="M-20 132 Q80 92 160 118 T300 104" fill="none" stroke="#7b2cbf" stroke-width="10" stroke-linecap="round" opacity="0.3"/></g>
+<g transform="translate(220 40)"><g class="shoot"><path d="M0 0 L-30 -10" stroke="#fff3b0" stroke-width="3" stroke-linecap="round"/></g></g>
+<path d="M0 280 V214 L46 178 L84 200 L112 152 L152 152 L176 196 L214 172 L280 212 V280 Z" fill="#3c4f6e" stroke="#131b2e" stroke-width="4" stroke-linejoin="round"/>
+<path d="M112 152 L152 152 L159 165 L148 161 L138 169 L128 161 L118 166 L106 162 Z" fill="#e9ecef" stroke="#131b2e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M0 280 V244 Q70 226 140 240 T280 236 V280 Z" fill="#2b3a55"/>
+<g transform="translate(132 150)">
+  <g class="hop">
+    <rect x="-24" y="-30" width="44" height="24" rx="12" fill="#f7f9fc" stroke="#131b2e" stroke-width="4"/>
+    <g stroke="#131b2e" stroke-width="4" stroke-linecap="round"><line x1="-16" y1="-8" x2="-16" y2="2"/><line x1="-6" y1="-8" x2="-6" y2="2"/><line x1="6" y1="-8" x2="6" y2="2"/><line x1="14" y1="-8" x2="14" y2="2"/></g>
+    <path d="M-24 -20 q-8 -4 -4 -12" fill="none" stroke="#131b2e" stroke-width="4" stroke-linecap="round"/>
+    <g class="look">
+      <path d="M10 -28 L20 -46 L32 -40 L24 -24 Z" fill="#f7f9fc" stroke="#131b2e" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="30" cy="-46" rx="11" ry="8" fill="#f7f9fc" stroke="#131b2e" stroke-width="4"/>
+      <path d="M32 -39 L34 -30 L28 -38 Z" fill="#f7f9fc" stroke="#131b2e" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M24 -53 Q20 -66 10 -66" fill="none" stroke="#131b2e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M32 -54 Q32 -66 24 -70" fill="none" stroke="#131b2e" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="33" cy="-48" r="2.2" fill="#131b2e"/>
+    </g>
+  </g>
+</g>
+</g>
+<rect x="1.5" y="1.5" width="277" height="277" rx="21" fill="none" stroke="#131b2e" stroke-width="3"/>
+</svg>

@@ -3,19 +3,13 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { W, themes, esc, svg, delay, card, titleBar, textWidth } from './theme.mjs';
 import { ICONS } from './icons.mjs';
-import { heroScene, campFooter } from './scene.mjs';
+import { campFooter } from './scene.mjs';
+import { MASCOTS } from './mascots.mjs';
 
 const OUT = new URL('../assets/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
 
 // ---------------------------------------------------------------- content
-const PROFILE = {
-  name: 'Ngima Sherpa',
-  handle: 'github.com/NgimaGS',
-  role: 'Software Engineer  ·  Cloud  ·  Data & AI',
-  builds: ['scalable cloud infrastructure', 'full-stack & mobile apps', 'machine learning models'],
-};
-
 const ABOUT = [
   [['kw', 'const'], ['name', ' ngima'], ['punc', ' = {']],
   [['punc', '  '], ['prop', 'role'], ['punc', ': '], ['str', '"Software Engineer"'], ['punc', ',']],
@@ -126,7 +120,6 @@ function button(t, { label, icon }) {
 // ---------------------------------------------------------------- write
 for (const t of Object.values(themes)) {
   const files = {
-    hero: heroScene(t, PROFILE),
     about: about(t),
     stack: stack(t),
     footer: campFooter(t),
@@ -136,4 +129,6 @@ for (const t of Object.values(themes)) {
     writeFileSync(new URL(`${name}-${t.name}.svg`, OUT), content);
   }
 }
+// Mascot cards are self-contained night scenes, so one file serves both themes.
+for (const [name, build] of Object.entries(MASCOTS)) writeFileSync(new URL(`mascot-${name}.svg`, OUT), build());
 console.log('assets written');

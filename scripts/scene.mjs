@@ -2,7 +2,7 @@
 // Flat color layers only (no gradients). Light theme = day, dark theme = night.
 import { W, esc, svg, delay, textWidth } from './theme.mjs';
 
-const SCENE = {
+export const SCENE = {
   light: {
     sky: '#d7e6f5', far: '#a9c1de', snow: '#ffffff', mid: '#7f9cc1', near: '#57759c', trees: '#3d5b80',
     fg: '#2b4568', mist: '#ffffff', mistOpacity: 0.3, cloud: '#ffffff', trail: '#ffffff', hiker: '#13243b',
@@ -87,7 +87,7 @@ const SKY_STYLE = `
   @keyframes fly{0%,100%{opacity:.15;transform:translate(0,0)}50%{opacity:1;transform:translate(6px,-6px)}}
 `;
 
-function hikerFigure(c, night) {
+export function hikerFigure(c, night) {
   const leg = (from, to) =>
     `<line x1="0" y1="-4" x2="0" y2="0" stroke="${c.hiker}" stroke-width="1.6" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="${from} 0 -4;${to} 0 -4;${from} 0 -4" dur="0.7s" repeatCount="indefinite"/></line>`;
   const lamp = night
@@ -163,7 +163,7 @@ function goat(night) {
 </g>`;
 }
 
-function sleepingFox(x, y, c) {
+export function sleepingFox(x, y, c) {
   return `<g transform="translate(${x} ${y})">
   <ellipse cx="0" cy="-4" rx="8" ry="4.4" fill="${FOX.fur}"><animateTransform attributeName="transform" type="scale" additive="sum" values="1 1;1.03 1.08;1 1" dur="3s" repeatCount="indefinite"/></ellipse>
   <path d="M-7 -2 C-12 -5 -10 -10 -5 -9 C-8 -7 -6 -3 0 -1 Z" fill="${FOX.fur}"/>
@@ -176,8 +176,51 @@ function sleepingFox(x, y, c) {
 }
 
 // ------------------------------------------------------------------ hero
-export function heroScene(t, profile) {
-  const c = SCENE[t.name];
+// Seasonal palette overrides for the forested layers, plus what falls from the sky.
+const SEASONS = {
+  winter: { particle: 'snow', light: {}, dark: {} },
+  spring: { particle: 'petal', light: { near: '#86a97d', trees: '#55835a', fg: '#3d6849' }, dark: { near: '#132820', trees: '#0c1d16', fg: '#09140f' } },
+  summer: { particle: null, light: { near: '#62a05e', trees: '#3f7d47', fg: '#2e5f39' }, dark: { near: '#10261b', trees: '#0a1b12', fg: '#08130d' } },
+  fall: { particle: 'leaf', light: { near: '#c08350', trees: '#a15f31', fg: '#6f4327' }, dark: { near: '#2b1e15', trees: '#1f150e', fg: '#150e09' } },
+};
+
+/** Northern-hemisphere meteorological seasons. */
+export function seasonFor(date) {
+  const m = date.getUTCMonth();
+  if (m === 11 || m < 2) return 'winter';
+  if (m < 5) return 'spring';
+  if (m < 8) return 'summer';
+  return 'fall';
+}
+
+function particles(kind, r) {
+  if (!kind) return { svg: '', style: '' };
+  const leafColors = ['#e07b39', '#c94f2a', '#f2b632'];
+  const n = kind === 'snow' ? 60 : 24;
+  let out = '';
+  for (let i = 0; i < n; i += 1) {
+    const x = r() * W;
+    const dur = (kind === 'snow' ? 8 : 11) + r() * 7;
+    const sway = 2.5 + r() * 3;
+    let shape;
+    if (kind === 'snow') shape = `<circle r="${(0.8 + r() * 1.6).toFixed(2)}" fill="#ffffff" opacity="0.9"/>`;
+    else if (kind === 'petal') shape = `<ellipse rx="2.8" ry="1.5" fill="#f4a7c3"/>`;
+    else shape = `<path d="M0 -3.4 C3.2 -2.2 3.2 2.2 0 3.4 C-3.2 2.2 -3.2 -2.2 0 -3.4 Z" fill="${leafColors[i % 3]}"/>`;
+    out += `<g transform="translate(${f1(x)} 0)"><g class="sway" style="animation-duration:${sway.toFixed(1)}s;animation-delay:-${(r() * sway).toFixed(1)}s"><g class="drop" style="animation-duration:${dur.toFixed(1)}s;animation-delay:-${(r() * dur).toFixed(1)}s">${shape}</g></g></g>`;
+  }
+  const spin = kind === 'snow' ? '' : ' rotate(540deg)';
+  const style = `
+  .sway{animation:sway 3s ease-in-out infinite alternate}
+  @keyframes sway{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
+  .drop{animation:drop 10s linear infinite}
+  @keyframes drop{from{transform:translateY(-20px)}to{transform:translateY(340px)${spin}}}
+  @media (prefers-reduced-motion: reduce){.drop{display:none}}`;
+  return { svg: `<g>${out}</g>`, style };
+}
+
+export function heroScene(t, profile, season = 'winter') {
+  const c = { ...SCENE[t.name], ...SEASONS[season][t.name] };
+  const fall = particles(SEASONS[season].particle, rng(season.length * 13));
   const night = t.name === 'dark';
   const r = rng(7);
   const H = 320;
@@ -258,6 +301,7 @@ ${fireflies}
 ${pines(r, fgY, c.fg, { gap: [14, 30], h: [14, 30] })}
 ${pet}
 ${hiker}
+${fall.svg}
 </g>
 <g class="fade" ${delay(0)}>
   <rect x="44" y="34" width="196" height="28" rx="14" fill="${c.pill}" fill-opacity="0.75" stroke="${c.pillStroke}"/>
@@ -280,7 +324,7 @@ ${hiker}
   @keyframes blink{50%{fill:transparent}}
   .ping{transform-box:fill-box;transform-origin:center;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
   @keyframes ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(3);opacity:0}}
-  @media (prefers-reduced-motion: reduce){.p1{opacity:1}.p2,.p3{display:none}}`;
+  @media (prefers-reduced-motion: reduce){.p1{opacity:1}.p2,.p3{display:none}}${fall.style}`;
   const title = `${profile.name}. ${profile.role}. I build ${profile.builds.join(', ')}. Illustration: a hiker and a fox stroll past snowy mountains while a snow owl glides overhead and a mountain goat hops along a ridge.`;
   return svg({ h: H, title, body, style });
 }

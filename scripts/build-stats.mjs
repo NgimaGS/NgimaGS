@@ -1,15 +1,20 @@
-// Builds the live activity card from the GitHub GraphQL API.
-// Run in CI: GITHUB_TOKEN=... node scripts/build-stats.mjs dist
+// Builds every live card from the GitHub GraphQL API: seasonal header, activity, mountain range,
+// fox status and project cards. Run in CI: GITHUB_TOKEN=... node scripts/build-stats.mjs dist
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { W, themes, esc, svg, delay, card, titleBar, textWidth } from './theme.mjs';
+import { heroScene, seasonFor } from './scene.mjs';
+import { ridgeCard, foxStatusCard, projectCard } from './live-cards.mjs';
+import { PROFILE, PROJECTS } from './content.mjs';
 
 const LOGIN = process.env.PROFILE_LOGIN || 'NgimaGS';
 const OUT_DIR = process.argv[2] || 'dist';
 const TOKEN = process.env.GITHUB_TOKEN;
 if (!TOKEN) throw new Error('GITHUB_TOKEN is required');
 
+const PROJECT_FIELDS = 'name description url stargazerCount primaryLanguage { name color }';
 const QUERY = `query($login: String!) {
+  ${PROJECTS.map((name, i) => `p${i}: repository(owner: $login, name: ${JSON.stringify(name)}) { ${PROJECT_FIELDS} }`).join('\n  ')}
   user(login: $login) {
     repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
       totalCount
@@ -35,7 +40,7 @@ async function fetchData() {
   });
   const json = await res.json();
   if (!res.ok || json.errors) throw new Error(`GraphQL error: ${res.status} ${JSON.stringify(json.errors ?? '')}`);
-  return json.data.user;
+  return json.data;
 }
 
 function summarize(user) {
@@ -73,7 +78,8 @@ function summarize(user) {
   const rest = sorted.slice(5).reduce((s, [, l]) => s + l.size, 0);
   if (rest > 0) langs.push({ name: 'Other', color: null, pct: rest / total });
 
-  return { total: cal.totalContributions, weekly, current, longest, repos: repos.totalCount, stars, langs };
+  const today = days.length ? days[days.length - 1].contributionCount : 0;
+  return { total: cal.totalContributions, weekly, current, longest, repos: repos.totalCount, stars, langs, today };
 }
 
 const fmt = (n) => n.toLocaleString('en-US');
@@ -184,10 +190,20 @@ ${parts.join('\n')}`;
   return svg({ h, title, body, style });
 }
 
-const stats = summarize(await fetchData());
-const updated = new Date().toISOString().slice(0, 10);
+const data = await fetchData();
+const stats = summarize(data.user);
+const projects = PROJECTS.map((_, i) => data[`p${i}`]).filter(Boolean);
+const now = new Date();
+const updated = now.toISOString().slice(0, 10);
+const checkedAt = now.toISOString().slice(0, 16).replace('T', ' ');
+const season = seasonFor(now);
 mkdirSync(OUT_DIR, { recursive: true });
 for (const t of Object.values(themes)) {
-  writeFileSync(join(OUT_DIR, `stats-${t.name}.svg`), render(t, stats, updated));
+  const out = (name, content) => writeFileSync(join(OUT_DIR, `${name}-${t.name}.svg`), content);
+  out('hero', heroScene(t, PROFILE, season));
+  out('stats', render(t, stats, updated));
+  out('ridge', ridgeCard(t, stats.weekly));
+  out('fox-status', foxStatusCard(t, stats.today, checkedAt));
+  projects.forEach((p, i) => out(`project-${i + 1}`, projectCard(t, p)));
 }
-console.log(`stats written: ${stats.total} contributions, ${stats.repos} repos, ${stats.langs.length} languages`);
+console.log(`live cards written: season=${season}, ${stats.total} contributions, today=${stats.today}, ${projects.length} projects`);

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280" role="img" aria-labelledby="title">
+<title id="title">A fox wearing headphones bobs its head to music as notes float up. Now playing: lo-fi beats to code to.</title>
+<style>
+  .tw1{animation:tw 2.4s ease-in-out infinite}
+  .tw2{animation:tw 3.1s ease-in-out infinite 1.2s}
+  @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+  
+  .eq rect{transform-box:fill-box;transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}
+  @keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+  .bob{transform-box:view-box;transform-origin:140px 200px;animation:bob 1.1s cubic-bezier(.45,.05,.55,.95) infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(5px) rotate(-3deg)}75%{transform:translateY(-2px) rotate(1.5deg)}}
+  .cup{animation:cup 1.1s ease-in-out infinite}
+  @keyframes cup{0%,100%{stroke:#ffbe0b}45%{stroke:#ff006e}}
+  .note{opacity:0;animation:note 2.2s ease-out infinite}
+  @keyframes note{0%{opacity:0;transform:translate(0,0)}25%{opacity:1}100%{opacity:0;transform:translate(16px,-40px)}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="r"><rect width="280" height="280" rx="22"/></clipPath></defs>
+<g clip-path="url(#r)">
+<rect width="280" height="280" fill="#1b263b"/>
+<g fill="#fff3b0">
+  <rect class="tw1" x="26" y="26" width="4" height="4"/><rect class="tw2" x="70" y="48" width="3" height="3"/>
+  <rect class="tw1" x="214" y="22" width="4" height="4"/><rect class="tw2" x="248" y="60" width="3" height="3"/>
+  <g class="tw2" transform="translate(150 30)"><rect x="4" y="0" width="3" height="11"/><rect x="0" y="4" width="11" height="3"/></g>
+</g>
+
+<path d="M0 228 Q90 204 170 222 T280 214 V280 H0 Z" fill="#2d6a4f"/>
+<path d="M0 252 Q110 236 200 250 T280 246 V280 H0 Z" fill="#40916c"/>
+<path d="M176 236 C236 238 246 176 208 164 C228 190 208 220 172 220 Z" fill="#f08c3c" stroke="#131b2e" stroke-width="4" stroke-linejoin="round"/>
+<path d="M208 164 C222 170 226 182 222 192 C214 184 210 176 208 164 Z" fill="#fff4e6" stroke="#131b2e" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="140" cy="220" rx="44" ry="40" fill="#f08c3c" stroke="#131b2e" stroke-width="4"/>
+<ellipse cx="140" cy="228" rx="25" ry="27" fill="#fff4e6"/>
+<ellipse cx="118" cy="256" rx="13" ry="8" fill="#fff4e6" stroke="#131b2e" stroke-width="3.5"/>
+<ellipse cx="162" cy="256" rx="13" ry="8" fill="#fff4e6" stroke="#131b2e" stroke-width="3.5"/>
+<g class="bob">
+  <path d="M100 124 L94 70 L132 104 Z" fill="#f08c3c" stroke="#131b2e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M180 124 L186 70 L148 104 Z" fill="#f08c3c" stroke="#131b2e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M104 112 L101 82 L122 102 Z M176 112 L179 82 L158 102 Z" fill="#3a2618"/>
+  <path d="M90 140 Q94 102 140 98 Q186 102 190 140 Q184 166 140 184 Q96 166 90 140 Z" fill="#f08c3c" stroke="#131b2e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M110 152 Q140 140 170 152 Q162 174 140 182 Q118 174 110 152 Z" fill="#fff4e6"/>
+  <ellipse cx="140" cy="158" rx="6" ry="4.5" fill="#131b2e"/>
+  <path d="M134 168 q6 5 12 0" fill="none" stroke="#131b2e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M110 136 q9 -9 18 0 M152 136 q9 -9 18 0" fill="none" stroke="#131b2e" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="108" cy="150" r="6" fill="#ff8fa3" opacity="0.7"/><circle cx="172" cy="150" r="6" fill="#ff8fa3" opacity="0.7"/>
+  <path d="M92 132 C94 62 186 62 188 132" fill="none" stroke="#131b2e" stroke-width="13" stroke-linecap="round"/>
+  <path d="M94 130 C97 68 183 68 186 130" fill="none" stroke="#3a5a8c" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="88" cy="140" rx="14" ry="20" fill="#1d2d44" stroke="#131b2e" stroke-width="4"/>
+  <ellipse cx="192" cy="140" rx="14" ry="20" fill="#1d2d44" stroke="#131b2e" stroke-width="4"/>
+  <ellipse cx="88" cy="140" rx="7" ry="12" fill="#240046" stroke="#ffbe0b" stroke-width="3" class="cup"/>
+  <ellipse cx="192" cy="140" rx="7" ry="12" fill="#240046" stroke="#ffbe0b" stroke-width="3" class="cup"/>
+</g>
+<g class="note" style="animation-delay:0s" fill="#ffbe0b">
+  <path d="M232 120 v-18 l10 -3 v16" fill="none" stroke="#ffbe0b" stroke-width="3"/>
+  <circle cx="229" cy="120" r="4"/><circle cx="239" cy="115" r="4"/></g><g class="note" style="animation-delay:1.1s" fill="#ff006e">
+  <path d="M232 136 v-18 l10 -3 v16" fill="none" stroke="#ff006e" stroke-width="3"/>
+  <circle cx="229" cy="136" r="4"/><circle cx="239" cy="131" r="4"/></g>
+<rect x="18" y="12" width="244" height="38" rx="12" fill="#0d1424" stroke="#131b2e" stroke-width="2"/>
+<g class="eq" fill="#ffbe0b"><rect x="30" y="21" width="3" height="20"/><rect x="35" y="21" width="3" height="20" style="animation-delay:.2s"/><rect x="40" y="21" width="3" height="20" style="animation-delay:.4s"/></g>
+<text x="54" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="1.2" fill="#ffbe0b">NOW PLAYING</text>
+<text x="54" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">lo-fi beats to code to</text>
+</g>
+<rect x="1.5" y="1.5" width="277" height="277" rx="21" fill="none" stroke="#131b2e" stroke-width="3"/>
+</svg>

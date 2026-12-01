@@ -2,13 +2,17 @@ name: Build profile cards
 
 on:
   schedule:
-    - cron: "0 0 * * *" # daily at 00:00 UTC
+    - cron: "17 */2 * * *" # every 2 hours, so the fox status stays current
   workflow_dispatch:
   push:
     branches: [main]
 
 permissions:
   contents: write
+
+concurrency:
+  group: build-cards
+  cancel-in-progress: true
 
 jobs:
   generate:
@@ -21,18 +25,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Build activity card
+      - name: Build live cards
         run: node scripts/build-stats.mjs dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build snake animation
-        uses: Platane/snk@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg?color_snake=#0969da&color_dots=#eaeef2,#b6d4fe,#80b3ff,#4493f8,#0969da
-            dist/github-snake-dark.svg?color_snake=#58a6ff&color_dots=#161b22,#0c2d6b,#1158c7,#2f81f7,#79c0ff
 
       - uses: crazy-max/ghaction-github-pages@v4
         with:
