@@ -1,33 +1,86 @@
-<h1 align="center">Hi there, I'm <a href="https://github.com/your-username" target="_blank">Ngima</a> 
-<img src="https://github.com/blackcater/blackcater/raw/main/images/Hi.gif" height="30"/>
-</h1>
+<!-- Animated header banner -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=2F81F7&height=190&section=header&text=Hi%2C%20I'm%20Ngima&fontSize=44&fontColor=ffffff&fontAlignY=36&animation=fadeIn&desc=Software%20Engineer%20%C2%B7%20Cloud%20%C2%B7%20AI%2FML&descSize=18&descAlignY=58" alt="Hi, I'm Ngima. Software Engineer, Cloud, AI/ML" />
 
-<p align="center"> 
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=2355F7&center=true&vCenter=true&width=435&lines=Software+Engineer+|+Data+Science;Cloud+Enthusiast;Python+Developer;AI+%26+Machine+Learning" alt="Typing SVG" />
-</p>
+<div align="center">
 
-<p align="center">
-I specialize in building scalable infrastructure and training ML models. 
-<br>
-Check out my pinned repositories below to see my work!
-</p>
+<a href="https://github.com/NgimaGS">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=2F81F7&center=true&vCenter=true&width=520&lines=Software+Engineer+%C2%B7+Data+Science;Cloud+%26+DevOps+%E2%80%94+AWS+%C2%B7+GCP+%C2%B7+Azure;Python+%26+TypeScript+Developer;AI+%26+Machine+Learning" alt="Software Engineer · Data Science · Cloud & DevOps · AI & Machine Learning" />
+</a>
 
-<p align="center">
-  <a href="mailto:ngimags19@gmail.com">
-    <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-  <a href="https://www.linkedin.com/in/ngima-sherpa/">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-</p>
+I build scalable cloud infrastructure, full-stack apps, and machine learning models.
 
-### 💻 Tech Stack
+<a href="https://www.linkedin.com/in/ngima-sherpa/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="mailto:ngimags19@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
+<a href="https://github.com/NgimaGS?tab=repositories"><img src="https://img.shields.io/badge/Repositories-181717?style=flat-square&logo=github&logoColor=white" alt="Repositories" /></a>
+<img src="https://komarev.com/ghpvc/?username=NgimaGS&style=flat-square&color=2F81F7&label=Profile+views" alt="Profile views" />
 
-| Frontend | Backend & DB | Data & AI | Cloud |
-| :---: | :---: | :---: | :---: |
-| ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB) | ![Express](https://img.shields.io/badge/Express.js-404D59?logo=express&logoColor=white) | ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) | ![Azure](https://img.shields.io/badge/Azure-0072C6?logo=microsoftazure&logoColor=white) |
-| ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) | ![SQL](https://img.shields.io/badge/SQL-4479A1?logo=postgresql&logoColor=white) | ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white) | ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white) |
+</div>
 
+---
 
+### About me
 
+- I enjoy turning data into products: from model training to the cloud services that serve it
+- Comfortable across the stack: mobile and web front ends, APIs, infrastructure as code, CI/CD
 
+### Tech stack
+
+<table>
+  <tr>
+    <td><b>Languages</b></td>
+    <td><img src="https://skillicons.dev/icons?i=py,ts,js,html,css" alt="Python, TypeScript, JavaScript, HTML, CSS" /></td>
+  </tr>
+  <tr>
+    <td><b>Frontend & mobile</b></td>
+    <td><img src="https://skillicons.dev/icons?i=react,nodejs" alt="React, React Native, Node.js" /></td>
+  </tr>
+  <tr>
+    <td><b>Backend & data</b></td>
+    <td><img src="https://skillicons.dev/icons?i=express,postgres,prisma" alt="Express, PostgreSQL, Prisma" /></td>
+  </tr>
+  <tr>
+    <td><b>Cloud & DevOps</b></td>
+    <td><img src="https://skillicons.dev/icons?i=aws,gcp,azure,docker,terraform,githubactions" alt="AWS, Google Cloud, Azure, Docker, Terraform, GitHub Actions" /></td>
+  </tr>
+  <tr>
+    <td><b>Data science & AI</b></td>
+    <td>Python · Pandas · ML model training</td>
+  </tr>
+</table>
+
+### GitHub activity
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=NgimaGS&show_icons=true&include_all_commits=true&hide_border=true&theme=github_dark" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=NgimaGS&show_icons=true&include_all_commits=true&hide_border=true" alt="GitHub stats" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=NgimaGS&layout=compact&hide_border=true&theme=github_dark" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=NgimaGS&layout=compact&hide_border=true" alt="Top languages" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=NgimaGS&hide_border=true&theme=dark" />
+  <img src="https://streak-stats.demolab.com?user=NgimaGS&hide_border=true" alt="GitHub streak" />
+</picture>
+
+<!-- Contribution activity line graph -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=NgimaGS&bg_color=0d1117&color=c9d1d9&title_color=c9d1d9&line=2F81F7&point=58a6ff&area=true&area_color=2F81F7&hide_border=true" />
+  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=NgimaGS&bg_color=ffffff&color=24292f&title_color=24292f&line=2F81F7&point=0969da&area=true&area_color=2F81F7&hide_border=true" alt="Contribution activity graph" />
+</picture>
+
+<!-- Animated snake eating the contribution grid (generated by .github/workflows/snake.yml) -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NgimaGS/NgimaGS/output/github-snake-dark.svg" />
+  <img width="100%" src="https://raw.githubusercontent.com/NgimaGS/NgimaGS/output/github-snake.svg" alt="Snake animation eating the contribution graph" />
+</picture>
+
+</div>
+
+<p align="center">Check out my pinned repositories below to see my work.</p>
+
+<!-- Animated footer banner -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=2F81F7&height=110&section=footer" alt="" />
